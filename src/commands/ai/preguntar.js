@@ -1,5 +1,6 @@
 const { SlashCommandBuilder } = require('discord.js');
 const { preguntarHermes } = require('../../services/hermes');
+const logger = require('../../utils/logger');
 
 module.exports = {
   data: new SlashCommandBuilder()
@@ -16,7 +17,7 @@ module.exports = {
       const truncada = respuesta.length > 1900 ? `${respuesta.slice(0, 1900)}...` : respuesta;
       return interaction.editReply(truncada);
     } catch (error) {
-      console.error(error);
+      logger.error(error);
       return interaction.editReply('Hubo un error al consultar a la IA. Intenta de nuevo mas tarde.');
     }
   },

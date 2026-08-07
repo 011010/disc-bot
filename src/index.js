@@ -2,6 +2,7 @@ require('dotenv').config();
 const fs = require('node:fs');
 const path = require('node:path');
 const { Client, Collection, GatewayIntentBits } = require('discord.js');
+const logger = require('./utils/logger');
 
 const client = new Client({
   intents: [GatewayIntentBits.Guilds],
@@ -17,7 +18,7 @@ for (const category of fs.readdirSync(commandsPath)) {
     if ('data' in command && 'execute' in command) {
       client.commands.set(command.data.name, command);
     } else {
-      console.warn(`[AVISO] El comando en ${file} no tiene "data" o "execute".`);
+      logger.warn(`[AVISO] El comando en ${file} no tiene "data" o "execute".`);
     }
   }
 }
