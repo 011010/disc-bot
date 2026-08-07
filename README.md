@@ -13,11 +13,28 @@ src/
     utility/              ping, ayuda
     fun/                  8ball
     ai/                   preguntar (Hermes)
+    config/                config (canal, rol, ver, on, off)
+    ofertas/               oferta, ofertas (top), watchlist (add, list, remove), deals
   events/
     ready.js
     interactionCreate.js
   services/
     hermes.js            -> cliente para OpenRouter
+    db.js                -> conexion SQLite (data/bot.db)
+    guildConfig.js        -> acceso a la tabla guild_config
+    postedItems.js        -> dedupe de publicaciones automaticas
+    watchlist.js           -> acceso a la tabla watchlist
+    cheapshark.js          -> cliente para la API de CheapShark
+    redditDeals.js         -> feeds RSS de r/buildapcsales y r/GameDeals
+  jobs/
+    index.js              -> carga y programa cada archivo { name, schedule, task } con node-cron
+    epicFreeGames.js       -> juegos gratis de Epic Games Store
+    ofertasTop.js          -> ofertas >=75% de descuento (CheapShark)
+    watchlistCheck.js      -> avisa por DM cuando baja el precio de un juego vigilado
+    hardwareDeals.js       -> ofertas de hardware/consolas desde Reddit
+  utils/
+    logger.js              -> logs con nivel y timestamp
+    embeds.js               -> constructor de embeds con estilo consistente
 ```
 
 ## Configuracion
@@ -57,6 +74,14 @@ En el Developer Portal > OAuth2 > URL Generator, selecciona el scope `bot` y `ap
 - `/ayuda` - lista todos los comandos
 - `/8ball` - bola magica
 - `/preguntar` - le pregunta algo al modelo Hermes
+- `/config canal|rol|ver|on|off` - configura canal/rol/estado por funcion en el servidor (requiere `ManageGuild`)
+- `/oferta <juego>` - mejor precio actual de un juego (CheapShark)
+- `/ofertas top [descuento_minimo]` - mejores rebajas del momento (CheapShark)
+- `/watchlist add|list|remove` - avisa por DM cuando un juego baja del precio objetivo
+- `/deals <categoria>` - ofertas recientes de hardware/consolas (gpu, ssd, monitor, consolas) desde Reddit
+
+Ademas, con `/config canal <feature> <canal>` se pueden activar publicaciones automaticas por servidor:
+juegos gratis de Epic Games (`epic`), ofertas con fuerte descuento (`ofertas`) y ofertas de hardware (`hardware`).
 
 ## Siguientes pasos
 
