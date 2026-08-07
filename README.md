@@ -58,9 +58,7 @@ En el Developer Portal > OAuth2 > URL Generator, selecciona el scope `bot` y `ap
 - `/8ball` - bola magica
 - `/preguntar` - le pregunta algo al modelo Hermes
 
-## Siguientes pasos sugeridos
+## Siguientes pasos
 
-- Sistema de logs de moderacion en un canal.
-- Auto-moderacion (filtro de palabras, anti-spam).
-- Persistencia (base de datos) para configuracion por servidor.
-- Conversacion con memoria para `/preguntar` (actualmente cada pregunta es independiente).
+La planeacion de las proximas funciones (musica, noticias y updates, ofertas de juegos,
+consolas y componentes gamer, niveles, sorteos y mas) esta en [ROADMAP.md](ROADMAP.md).
