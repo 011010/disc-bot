@@ -25,7 +25,10 @@ src/
     postedItems.js        -> dedupe de publicaciones automaticas
     watchlist.js           -> acceso a la tabla watchlist
     cheapshark.js          -> cliente para la API de CheapShark
-    redditDeals.js         -> feeds RSS de r/buildapcsales y r/GameDeals
+    redditDeals.js         -> feed RSS de r/buildapcsales y r/GameDeals
+    promoDescuentos.js      -> feed RSS de PromoDescuentos (Mexico/LatAm)
+    dealsKeywords.js        -> categorias y filtro por palabra clave (ES/EN)
+    dealsAggregator.js      -> combina las fuentes de ofertas de hardware
   jobs/
     index.js              -> carga y programa cada archivo { name, schedule, task } con node-cron
     epicFreeGames.js       -> juegos gratis de Epic Games Store
@@ -78,7 +81,7 @@ En el Developer Portal > OAuth2 > URL Generator, selecciona el scope `bot` y `ap
 - `/oferta <juego>` - mejor precio actual de un juego (CheapShark)
 - `/ofertas top [descuento_minimo]` - mejores rebajas del momento (CheapShark)
 - `/watchlist add|list|remove` - avisa por DM cuando un juego baja del precio objetivo
-- `/deals <categoria>` - ofertas recientes de hardware/consolas (gpu, ssd, monitor, consolas) desde Reddit
+- `/deals <categoria>` - ofertas recientes de hardware/consolas (gpu, ssd, monitor, consolas) desde Reddit y PromoDescuentos (Mexico/LatAm)
 
 Ademas, con `/config canal <feature> <canal>` se pueden activar publicaciones automaticas por servidor:
 juegos gratis de Epic Games (`epic`), ofertas con fuerte descuento (`ofertas`) y ofertas de hardware (`hardware`).

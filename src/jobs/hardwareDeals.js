@@ -1,4 +1,5 @@
-const { fetchAllPosts, filterByKeywords, CATEGORY_KEYWORDS } = require('../services/redditDeals');
+const { fetchAllDealPosts } = require('../services/dealsAggregator');
+const { filterByKeywords, CATEGORY_KEYWORDS } = require('../services/dealsKeywords');
 const { listEnabledByFeature } = require('../services/guildConfig');
 const { isPosted, markPosted } = require('../services/postedItems');
 const { buildEmbed } = require('../utils/embeds');
@@ -8,20 +9,21 @@ const FEATURE = 'hardware';
 const ALL_KEYWORDS = Object.values(CATEGORY_KEYWORDS).flat();
 
 async function task(client) {
-  const posts = await fetchAllPosts(40);
+  const posts = await fetchAllDealPosts();
   const filtered = filterByKeywords(posts, ALL_KEYWORDS);
   const guildRows = listEnabledByFeature(FEATURE);
   let sentCount = 0;
 
   for (const row of guildRows) {
     for (const post of filtered) {
-      if (isPosted(row.guild_id, FEATURE, post.id)) continue;
-
       try {
+        if (isPosted(row.guild_id, FEATURE, post.id)) continue;
+
         const title = post.title.length > 250 ? `${post.title.slice(0, 250)}...` : post.title;
         const embed = buildEmbed({
           category: 'ofertas',
           title,
+          fields: post.price ? [{ name: 'Precio', value: post.price }] : undefined,
           footer: post.source,
         }).setURL(post.purchaseLink);
 

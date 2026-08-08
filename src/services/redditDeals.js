@@ -6,13 +6,6 @@ const parser = new Parser();
 
 const SUBREDDITS = ['buildapcsales', 'GameDeals'];
 
-const CATEGORY_KEYWORDS = {
-  gpu: ['gpu', 'graphics card', 'rtx', 'radeon', 'geforce', 'video card'],
-  ssd: ['ssd', 'nvme', 'solid state', 'm.2'],
-  monitor: ['monitor', 'display', 'oled'],
-  consolas: ['ps5', 'playstation', 'xbox', 'nintendo switch', 'console', 'consola'],
-};
-
 const PURCHASE_LINK_REGEX = /<a href="([^"]+)">\s*\[link\]\s*<\/a>/i;
 
 function extractPurchaseLink(contentHtml, fallbackLink) {
@@ -56,19 +49,9 @@ async function fetchAllPosts(limit = 25) {
   return allPosts.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
 }
 
-function filterByKeywords(posts, keywords) {
-  const lowerKeywords = (keywords ?? []).map((keyword) => keyword.toLowerCase());
-  return posts.filter((post) => {
-    const title = post.title.toLowerCase();
-    return lowerKeywords.some((keyword) => title.includes(keyword));
-  });
-}
-
 module.exports = {
   SUBREDDITS,
-  CATEGORY_KEYWORDS,
   extractPurchaseLink,
   fetchSubredditPosts,
   fetchAllPosts,
-  filterByKeywords,
 };

@@ -1,5 +1,6 @@
 const { SlashCommandBuilder } = require('discord.js');
-const { fetchAllPosts, filterByKeywords, CATEGORY_KEYWORDS } = require('../../services/redditDeals');
+const { fetchAllDealPosts } = require('../../services/dealsAggregator');
+const { filterByKeywords, CATEGORY_KEYWORDS } = require('../../services/dealsKeywords');
 const { buildEmbed } = require('../../utils/embeds');
 const logger = require('../../utils/logger');
 
@@ -13,7 +14,7 @@ const CATEGORY_CHOICES = [
 module.exports = {
   data: new SlashCommandBuilder()
     .setName('deals')
-    .setDescription('Busca ofertas recientes de hardware y consolas en Reddit')
+    .setDescription('Busca ofertas recientes de hardware y consolas')
     .addStringOption((option) =>
       option
         .setName('categoria')
@@ -27,11 +28,11 @@ module.exports = {
 
     try {
       const categoria = interaction.options.getString('categoria');
-      const posts = await fetchAllPosts(40);
+      const posts = await fetchAllDealPosts();
       const filtered = filterByKeywords(posts, CATEGORY_KEYWORDS[categoria]).slice(0, 10);
 
       if (filtered.length === 0) {
-        return interaction.editReply('No encontré ofertas recientes de esa categoría en Reddit.');
+        return interaction.editReply('No encontré ofertas recientes de esa categoría.');
       }
 
       const embed = buildEmbed({
@@ -39,9 +40,11 @@ module.exports = {
         title: `Ofertas de ${labelFor(categoria)}`,
         fields: filtered.map((post) => ({
           name: post.title.length > 100 ? `${post.title.slice(0, 97)}...` : post.title,
-          value: `[Ver oferta](${post.purchaseLink})`,
+          value: post.price
+            ? `${post.price} — [Ver oferta](${post.purchaseLink})`
+            : `[Ver oferta](${post.purchaseLink})`,
         })),
-        footer: 'r/buildapcsales + r/GameDeals',
+        footer: 'r/buildapcsales + r/GameDeals + PromoDescuentos',
       });
 
       return interaction.editReply({ embeds: [embed] });
