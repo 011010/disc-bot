@@ -1,0 +1,18 @@
+# Bot de Discord en producción.
+# No necesita la red "web": no recibe tráfico HTTP, solo sale a internet.
+
+services:
+  bot:
+    build: .
+    container_name: discord-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - bot-data:/app/data
+
+volumes:
+  bot-data:
+
+# Después del primer arranque, registra los slash commands una sola vez:
+#   docker compose -f docker-compose.deploy.yml run --rm bot npm run deploy
