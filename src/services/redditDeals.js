@@ -98,6 +98,11 @@ async function fetchSubredditPosts(subreddit, limit = 25) {
 async function fetchAllPosts(limit = 25) {
   const allPosts = [];
 
+  if (!credentials()) {
+    logger.info('Reddit deshabilitado: faltan REDDIT_CLIENT_ID y REDDIT_CLIENT_SECRET');
+    return allPosts;
+  }
+
   for (let i = 0; i < SUBREDDITS.length; i++) {
     const subreddit = SUBREDDITS[i];
 

@@ -3,6 +3,7 @@
 
 services:
   bot:
+    image: ghcr.io/011010/disc-bot:${IMAGE_TAG:-latest}
     build: .
     container_name: discord-bot
     restart: unless-stopped
