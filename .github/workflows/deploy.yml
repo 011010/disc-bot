@@ -31,6 +31,7 @@ jobs:
         with:
           context: .
           push: true
+          provenance: false
           tags: |
             ghcr.io/011010/disc-bot:latest
             ghcr.io/011010/disc-bot:sha-${{ github.sha }}
