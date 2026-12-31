@@ -12,6 +12,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 
 FROM node:24-alpine AS runner
+RUN apk upgrade --no-cache
 WORKDIR /app
 ENV NODE_ENV=production
 
