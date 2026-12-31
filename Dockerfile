@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Bot de Discord: proceso de larga duración, no expone puertos.
 
-FROM node:22-alpine AS deps
+FROM node:24-alpine AS deps
 WORKDIR /app
 
 # better-sqlite3 es nativo: en Alpine necesita toolchain para compilar
@@ -11,7 +11,7 @@ RUN apk add --no-cache python3 make g++
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 
-FROM node:22-alpine AS runner
+FROM node:24-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 
